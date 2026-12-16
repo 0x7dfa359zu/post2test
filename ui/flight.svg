@@ -1,0 +1,28 @@
+<svg class="flight" viewBox="0 0 472 138" fill="none" aria-hidden="true">
+  <defs>
+    <g id="cloud" stroke="#c6c5fd" stroke-width="2" stroke-linejoin="round">
+      <path fill="#fff" d="M0 32v-9h6v-6h12V9h7V3h19v6h7v10h12v-5h13v5h6v6h10v7Z"/>
+      <path stroke="none" fill="#e6e4ff" d="M1 31v-4h26v-5h19v-4h4v3h15v-5h10v4h5v7h10v4Z"/>
+    </g>
+    <path id="star" d="M-2-9h4v5h2v2h5v4H4v2H2v5h-4V4h-2V2h-5v-4h5v-2h2Z"/>
+  </defs>
+  <use href="#cloud" transform="translate(34 45) scale(.77)"/>
+  <use href="#cloud" transform="translate(368 80) scale(1.1)"/>
+  <use href="#cloud" transform="translate(152 0) scale(.55)"/>
+  <path d="M2 106c91 45 204-18 175-44-21-19-48 12-19 33 29 20 86-3 119-28" stroke="#8d7afb" stroke-width="2.7" stroke-linecap="round" stroke-dasharray="6 8"/>
+  <use href="#star" x="127" y="46" fill="#9580ff"/>
+  <use href="#star" x="244" y="23" fill="#ffba36"/>
+  <use href="#star" x="337" y="117" fill="#9374ff"/>
+  <use href="#star" x="412" y="39" fill="#ffbd35"/>
+  <path fill="#c9bfff" d="M95 22h5v5h-5zM65 91h6v6h-6zM223 51h5v5h-5zM241 111h6v6h-6zM436 58h6v6h-6zM378 67h5v5h-5zM395 119h5v5h-5z"/>
+  <g transform="translate(267 7) scale(1.04)" stroke="#372790" stroke-linejoin="round" stroke-width="3.2">
+    <path d="m36 55 8 34 65-83z" fill="#8e73ff"/>
+    <path d="m44 89 24-18-15-9Z" fill="#5031c4"/>
+    <path d="M2 39 109 6 36 55z" fill="#e9e6ff"/>
+    <path d="m53 62 56-56-24 79z" fill="#7851fa"/>
+    <path d="m36 55 73-49-56 56-9 27Z" fill="#ae9aff"/>
+    <path d="m13 39 80-26-58 26-9 6Z" fill="#fff" stroke="none"/>
+    <path d="m56 62 48-49-40 53Z" fill="#cfc3ff" stroke="none"/>
+    <path d="m100 32-16 50-10-7Z" fill="#6036ed" stroke="none"/>
+  </g>
+</svg>

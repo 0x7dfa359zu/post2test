@@ -1,0 +1,44 @@
+{
+  "en": {
+    "title": "Excel shows product number 00123 as 123",
+    "report_type": "Usability Issue",
+    "reported": "The leading zeros are missing in Excel. The report does not establish whether the CSV itself contains 00123 or 123.",
+    "quote": "When I opened the CSV in Excel, product number 00123 showed up as 123.",
+    "steps": [
+      {"action": "Inspect the original CSV in a text editor without saving it. Note the raw product number.", "assumption": true},
+      {"action": "Open the same CSV in Excel and compare the displayed value with the raw field.", "assumption": false}
+    ],
+    "expected": "Product numbers should retain leading zeros when imported as text.",
+    "expectation": "inferred",
+    "missing": [
+      "Does the untouched CSV show 00123 or 123 in a text editor?",
+      "Did you open the file directly or use Excel’s import tool?",
+      "Should all product numbers be treated as text?"
+    ],
+    "tests": [
+      {"given": "a source product number of 00123", "when": "the CSV is exported and read as plain text", "then": "its product number field contains 00123."},
+      {"given": "a raw CSV field containing 00123", "when": "the column is imported into Excel as text", "then": "the cell displays 00123."}
+    ]
+  },
+  "ja": {
+    "title": "ExcelでCSVを開くと商品番号00123が123と表示される",
+    "report_type": "Usability Issue",
+    "reported": "Excelでは先頭のゼロが表示されません。CSV自体の値が00123か123かは未確認です。",
+    "quote": "CSVをExcelで開いたら、商品番号00123が123になってしまいました。",
+    "steps": [
+      {"action": "元のCSVをテキストエディタで開き、保存せずに商品番号の値を確認する。", "assumption": true},
+      {"action": "同じCSVをExcelで開き、表示された商品番号を元の値と比較する。", "assumption": false}
+    ],
+    "expected": "商品番号を文字列として取り込んだときに、先頭のゼロが維持される。",
+    "expectation": "inferred",
+    "missing": [
+      "元のCSVをテキストエディタで開くと、00123と123のどちらが記録されていますか？",
+      "ファイルを直接開きましたか、それともExcelのインポート機能を使いましたか？",
+      "すべての商品番号を文字列として扱う必要がありますか？"
+    ],
+    "tests": [
+      {"given": "元の商品番号が00123である", "when": "出力したCSVをプレーンテキストで確認する", "then": "商品番号の欄に00123が記録されている。"},
+      {"given": "CSVに00123が記録されている", "when": "該当列を文字列としてExcelに取り込む", "then": "セルに00123と表示される。"}
+    ]
+  }
+}

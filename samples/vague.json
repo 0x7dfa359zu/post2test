@@ -1,0 +1,24 @@
+{
+  "en": {
+    "title": "Clarify what stopped working",
+    "report_type": "Insufficient Information",
+    "reported": "The user reports a problem without identifying the action or the symptom.",
+    "quote": "It doesn’t work. Fix it now.",
+    "steps": [],
+    "expected": null,
+    "expectation": "unknown",
+    "missing": ["What were you trying to do?", "What did you expect to happen?", "What actually happened, including any message you saw?"],
+    "tests": []
+  },
+  "ja": {
+    "title": "動作しなかった操作と現象の確認が必要",
+    "report_type": "Insufficient Information",
+    "reported": "動かないという申告のみで、対象の操作や具体的な症状は不明です。",
+    "quote": "動かない。早く直して。",
+    "steps": [],
+    "expected": null,
+    "expectation": "unknown",
+    "missing": ["何を操作しましたか？", "どのような結果を期待していましたか？", "実際に何が起きましたか？ 表示されたメッセージがあれば教えてください。"],
+    "tests": []
+  }
+}

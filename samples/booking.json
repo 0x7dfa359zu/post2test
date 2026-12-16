@@ -1,0 +1,46 @@
+{
+  "en": {
+    "title": "Canceled booking reappears after refresh",
+    "report_type": "Bug Report",
+    "reported": "A booking that the user canceled shows up again after they refresh the page.",
+    "quote": "I canceled my booking, but when I refresh the page, it comes back.",
+    "steps": [
+      {"action": "Open an existing booking.", "assumption": true},
+      {"action": "Cancel the booking.", "assumption": false},
+      {"action": "Refresh the page and check the booking status.", "assumption": false}
+    ],
+    "expected": "The booking should stay canceled after the page is refreshed.",
+    "expectation": "inferred",
+    "missing": [
+      "Did you see a cancellation confirmation before refreshing?",
+      "Which browser and version were you using?",
+      "Which version of the app were you using?"
+    ],
+    "tests": [
+      {"given": "a confirmed cancellation", "when": "the page is refreshed", "then": "the booking is still canceled."},
+      {"given": "a signed-in user has canceled a booking", "when": "they sign out and sign back in", "then": "the booking is absent from their active bookings."}
+    ]
+  },
+  "ja": {
+    "title": "ページを更新するとキャンセルした予約が復活する",
+    "report_type": "Bug Report",
+    "reported": "投稿者が予約をキャンセルした後、画面を更新すると予約が再び表示されました。",
+    "quote": "予約をキャンセルしたのに、画面を更新すると予約が復活します。",
+    "steps": [
+      {"action": "既存の予約を開く。", "assumption": true},
+      {"action": "予約をキャンセルする。", "assumption": false},
+      {"action": "画面を更新して予約の状態を確認する。", "assumption": false}
+    ],
+    "expected": "画面を更新しても予約のキャンセル状態が維持される。",
+    "expectation": "inferred",
+    "missing": [
+      "更新前にキャンセル完了の表示はありましたか？",
+      "使用したブラウザの名前とバージョンは何ですか？",
+      "アプリのバージョンは何ですか？"
+    ],
+    "tests": [
+      {"given": "予約のキャンセルが完了している", "when": "画面を再読み込みする", "then": "キャンセル状態が維持される。"},
+      {"given": "ログイン中に予約をキャンセルしている", "when": "ログアウト後に再ログインする", "then": "有効な予約の一覧にその予約が表示されない。"}
+    ]
+  }
+}

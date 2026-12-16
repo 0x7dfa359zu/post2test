@@ -1,0 +1,102 @@
+<div id="workspace">
+  <nav>
+    <div class="wrap navbar">
+      <div class="brand">
+        <!-- logo -->Post2Test
+      </div>
+      <button class="help plain" id="help"><i data-icon="help"></i>How it works</button>
+      <span class="divider"></span>
+      <button class="plain" id="theme" title="Switch theme" aria-label="Switch to dark theme"><i data-icon="moon"></i></button>
+    </div>
+  </nav>
+  <main class="wrap">
+    <div class="hero">
+      <h1>Turn an X post into a GitHub issue<br><span>and acceptance tests.</span></h1>
+      <!-- flight -->
+    </div>
+    <div class="columns">
+      <section class="panel input">
+        <header><i data-icon="message"></i><h2>Original report</h2></header>
+        <div class="entry">
+<!-- demo-nav -->
+<!-- live -->
+          <div class="modes" role="group" aria-label="Input mode">
+            <button data-mode="demo"><i data-icon="flask"></i>Demo</button>
+            <button data-mode="x"><i data-icon="x"></i>X Post URL</button>
+            <button data-mode="paste"><i data-icon="paste"></i>Paste Text</button>
+          </div>
+<!-- /live -->
+          <div id="examples">
+            <h3>Choose a sample</h3>
+            <div class="choices" role="group" aria-label="Sample reports">
+              <button data-example="booking"><i data-icon="calendar"></i>Booking cancellation<i class="check"></i></button>
+              <button data-example="csv"><i data-icon="sheet"></i>CSV leading zeros<i class="check"></i></button>
+              <button data-example="vague"><i data-icon="question"></i>Insufficient information<i class="check"></i></button>
+            </div>
+            <div class="label-row"><h3>Report text</h3>
+              <div class="languages" role="group" aria-label="Original report language">
+                <button data-language="en">EN</button><button data-language="ja">日本語</button>
+              </div>
+            </div>
+            <div class="quote" id="original"></div>
+          </div>
+<!-- live -->
+          <div id="url-field" hidden>
+            <label for="url">Public X post URL</label>
+            <input type="url" id="url" placeholder="https://x.com/handle/status/…" maxlength="2048" autocomplete="off" spellcheck="false">
+            <p class="hint">One public post, text only. X Search citations must match the post ID.</p>
+          </div>
+          <div id="text-field" hidden>
+            <label for="text">Report text</label>
+            <textarea id="text" placeholder="Paste a report in any language…" rows="7" maxlength="12000" autocomplete="off" spellcheck="false"></textarea>
+            <p class="hint">Only the text you enter is analyzed. X Search is off.</p>
+          </div>
+<!-- /live -->
+          <label for="output">Output language</label>
+          <div class="select"><i data-icon="globe"></i>
+            <select id="output"><option value="en">English</option><option value="ja">日本語</option></select>
+            <i data-icon="down"></i>
+          </div>
+          <p id="offline" class="caption"><i data-icon="info"></i>Fixed demo data. No API calls.</p>
+<!-- live -->
+          <div id="live" hidden>
+            <p class="hint">Generate sends your input to the Grok API and may incur charges. Remove sensitive data first.</p>
+            <p id="nokey" class="notice">Live mode needs a server key. Set <code>XAI_API_KEY</code> and restart the app, or try Demo.</p>
+            <button id="generate" class="primary"><i data-icon="spark"></i>Generate issue</button>
+            <p id="error" role="alert" hidden></p>
+            <div id="fetched" hidden><h3>Retrieved text</h3><div class="quote"></div></div>
+          </div>
+<!-- /live -->
+        </div>
+      </section>
+      <section class="panel result" aria-label="Generated issue">
+        <header>
+          <i data-icon="issue"></i><h2>Generated issue</h2>
+          <div class="actions">
+            <button id="copy" class="primary" title="Copy Markdown" aria-label="Copy Markdown"><i data-icon="copy"></i><span>Copy Markdown</span></button>
+            <button id="download" title="Download Markdown" aria-label="Download Markdown"><i data-icon="download"></i></button>
+          </div>
+        </header>
+        <div class="tabs" role="group" aria-label="View">
+          <button data-view="preview"><i data-icon="eye"></i>Preview</button>
+          <button data-view="markdown"><i data-icon="code"></i>Markdown</button>
+          <span id="source-tag"></span>
+        </div>
+        <div id="empty" role="status" hidden></div>
+        <article id="preview"></article>
+        <pre id="markdown" tabindex="0" hidden></pre>
+      </section>
+    </div>
+  </main>
+  <dialog aria-labelledby="guide">
+    <header><h2 id="guide">How it works</h2><button class="plain" aria-label="Close" id="close"><i data-icon="close"></i></button></header>
+    <p>Try a fictional report in <b>Demo</b>. Switch the original and output languages independently. Both translations and results are fixed examples.</p>
+<!-- demo-help -->
+<!-- live -->
+    <p>With a server key, choose <b>X Post URL</b> for a public post or <b>Paste Text</b> to analyze pasted text without searching X. Only Generate sends input to Grok. API charges may apply.</p>
+<!-- /live -->
+    <p><b>Report</b> summarizes what the author said. <b>AI suggestion</b> marks proposals to review. <b>Unknown</b> flags questions for the reporter.</p>
+    <p>Compare the draft with the original. Copy or download the Markdown to use it on GitHub. Nothing is posted, reproduced or tested automatically.</p>
+  </dialog>
+  <div class="toast" role="status" hidden></div>
+</div>

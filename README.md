@@ -6,6 +6,8 @@ Paste a report or link one public X post. Review the original beside a draft tha
 
 **[Try the interactive demo](https://0x7dfa359zu.github.io/post2test/)** · [Run locally](#try-it-without-an-api-key) · [Use Grok](#run-it-with-grok) · [日本語](README.ja.md)
 
+**[Grok Chat test](evaluation/grok/)** · One Japanese feature request, three questions and two proposed tests. See why one test needs clarification. The run used the free chat interface. The app's API path remains untested with a live model.
+
 ## Demo
 
 **No install required.** Download [the standalone demo](docs/index.html) using GitHub’s **Download raw file** button and open it in a browser. It works offline. To process your own reports, use the local app below.

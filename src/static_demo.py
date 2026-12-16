@@ -42,6 +42,11 @@ def build() -> str:
         <a id="repository" hidden>View on GitHub ↗</a>
       </div>""",
     ).replace(
+        "<!-- demo-result -->",
+        """
+          <a class="run-link" href="https://github.com/0x7dfa359zu/post2test/tree/main/evaluation/grok"
+             target="_blank" rel="noopener noreferrer">Read the Grok Chat invoice test ↗</a>""",
+    ).replace(
         "<!-- demo-help -->",
         """
       <p>This demo runs in your browser using fixed examples. To analyze your own
@@ -65,6 +70,7 @@ body {{margin:0}}
 .demo-bar {{display:flex; align-items:center; gap:7px; padding:12px;
     background:var(--tint);color:var(--accent);font-size:14px;font-weight:600;border-radius:10px}}
 .demo-bar a {{margin-left:auto;font-size:13px}}
+.run-link {{display:inline-block;margin-top:10px;font-size:13px}}
 @media(max-width:380px) {{.demo-bar {{flex-wrap:wrap}}}}
 </style>
 </head><body>

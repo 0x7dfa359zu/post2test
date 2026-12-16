@@ -4,7 +4,7 @@
 
 公開されたX投稿のURLか報告文を入力すると、原文の横に**投稿者の報告**、**AIの提案**、**未確認事項**を区別して表示します。内容を確認したら、MarkdownをコピーしてGitHubで使えます。投稿は自動で行いません。
 
-[キーなしで試す](#apiキーなしで試す) · [Grokを使う](#grokを使う) · [English](README.md)
+**[ブラウザでデモを試す](https://0x7dfa359zu.github.io/post2test/)** · [ローカルで起動](#apiキーなしで試す) · [Grokを使う](#grokを使う) · [English](README.md)
 
 ## デモ
 

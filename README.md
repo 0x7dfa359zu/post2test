@@ -4,7 +4,7 @@
 
 Paste a report or link one public X post. Review the original beside a draft that separates **what the reporter saw**, **what to try** and **what to ask next**. Copy the result as GitHub Markdown. You decide what gets filed.
 
-[Try the offline demo](#try-it-without-an-api-key) · [Use Grok](#run-it-with-grok) · [日本語](README.ja.md)
+**[Try the interactive demo](https://0x7dfa359zu.github.io/post2test/)** · [Run locally](#try-it-without-an-api-key) · [Use Grok](#run-it-with-grok) · [日本語](README.ja.md)
 
 ## Demo
 

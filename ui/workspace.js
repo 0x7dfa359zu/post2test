@@ -1,5 +1,6 @@
 // One Streamlit trigger crosses the network. Everything else stays local.
 const paths = {
+  compare: "M2 4h8v16H2z M14 4h8v16h-8z M5 9h2 M17 9h2 M5 13h2 M17 13h2",
   help: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M9 9a3 3 0 1 1 5 2.2c-1 .8-2 1-2 2.3 M12 17h.01",
   info: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M12 11v5 M12 7h.01",
   moon: "M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z",
@@ -68,7 +69,7 @@ export default function ({ parentElement, data, setTriggerValue }) {
   const root = $("#workspace");
   // Streamlit updates this component in place. Keep unsent edits in the DOM only.
   const state = root.editorState ??= {
-    mode: "demo", example: "booking", language: "en", view: "preview",
+    mode: "demo", example: data.demoOnly && location.hash === "#invoices" ? "invoices" : "booking", language: "en", view: "preview",
     pending: null, result: null, error: "",
   };
   const reply = data.reply;
@@ -87,6 +88,7 @@ export default function ({ parentElement, data, setTriggerValue }) {
       all(`[data-${k}]`).forEach(btn => btn.setAttribute("aria-pressed", state[k] === btn.dataset[k]));
     }
     $("#examples").hidden = $("#offline").hidden = !demo;
+    $("#case-study").hidden = !demo || state.example !== "invoices";
     if (demo) {
       $("#original").lang = state.language;
       $("#original").textContent = draft.original;

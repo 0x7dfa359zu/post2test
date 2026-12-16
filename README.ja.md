@@ -28,6 +28,8 @@
 
 **CSV leading zeros** では、Excelの表示と元ファイルの値を区別します。**Insufficient information** では、再現手順を作らず、操作・期待・実際の現象を尋ねる3つの質問を提示します。
 
+[Invoice comparison](https://0x7dfa359zu.github.io/post2test/#invoices) は、同額の請求書を横に並べて確認したいという機能要望です。二重払いが起きたとは判断しません。[経理業務の事例](https://github.com/0x7dfa359zu/paper-to-ledger)を題材にした架空の文章です。
+
 ## Post2Testを使う理由
 
 「更新すると予約が戻った」という報告だけでは、キャンセル処理が完了したのか、表示だけが古いのかは分かりません。原文と提案を見比べながら、何を調べ、何を投稿者に確認するか決められます。

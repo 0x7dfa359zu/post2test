@@ -1,0 +1,36 @@
+{
+  "en": {
+    "title": "Show invoice numbers side by side for equal totals",
+    "report_type": "Feature Request",
+    "reported": "The user wants to compare two invoice numbers when the amounts match. They did not report a duplicate payment.",
+    "quote": "When two invoices have the same total, could you show their invoice numbers side by side?",
+    "steps": [],
+    "expected": "Both invoice numbers should be visible together when the totals match.",
+    "expectation": "reported",
+    "missing": [
+      "Should this comparison include invoices from different vendors?",
+      "What should reviewers see if one invoice number is unreadable?"
+    ],
+    "tests": [
+      {"given": "two invoices with equal totals and different numbers", "when": "a reviewer compares them", "then": "both numbers appear side by side with their source records."},
+      {"given": "two records with the same total and invoice number", "when": "a reviewer opens the comparison", "then": "both records remain visible until a person resolves the potential duplicate."}
+    ]
+  },
+  "ja": {
+    "title": "同額の請求書の番号を横に並べて表示する",
+    "report_type": "Feature Request",
+    "reported": "同じ金額の請求書を番号で比較したいという要望です。二重払いが発生したという報告はありません。",
+    "quote": "請求金額が同じときに、2枚の請求書の番号を横に並べて表示してもらえませんか？",
+    "steps": [],
+    "expected": "金額が一致した場合、2枚の請求書の番号を一度に見比べられる。",
+    "expectation": "reported",
+    "missing": [
+      "取引先が異なる請求書も比較に含めますか？",
+      "一方の請求書番号を判読できない場合、どう表示すればよいですか？"
+    ],
+    "tests": [
+      {"given": "金額が一致し、番号が異なる請求書が2枚ある", "when": "担当者が比較画面を開く", "then": "番号が横に並び、それぞれの元の記録を確認できる。"},
+      {"given": "金額と請求書番号が一致する記録が2件ある", "when": "担当者が比較画面を開く", "then": "人が重複を判断するまで両方の記録が表示される。"}
+    ]
+  }
+}

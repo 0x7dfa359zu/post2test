@@ -79,6 +79,8 @@ h3, label {display:block;font-size:14px;letter-spacing:-.01em;font-weight:620}
 .choices i:first-child {width:32px;height:32px;border-radius:8px;color:var(--accent);background:var(--soft)}
 .choices button:nth-child(2) i:first-child {color:var(--green);background:var(--mint)}
 .choices button:nth-child(3) i:first-child {color:var(--amber);background:var(--cream)}
+.choices [data-example="invoices"] i:first-child {color:var(--blue);background:var(--sky)}
+#case-study {display:inline-block;margin:10px 0 0;font-size:13px}
 .check {margin-left:auto;width:17px;height:17px;border-radius:50%;border:1.5px solid var(--border)}
 [aria-pressed=true] .check {background:var(--accent);border:none;color:var(--card)}
 [aria-pressed=true] .check:after {content:"";width:9px;height:5px;border-left:2px solid;border-bottom:2px solid;transform:translateY(-1px) rotate(-45deg)}
@@ -259,7 +261,9 @@ Post2Test
               <button data-example="booking"><i data-icon="calendar"></i>Booking cancellation<i class="check"></i></button>
               <button data-example="csv"><i data-icon="sheet"></i>CSV leading zeros<i class="check"></i></button>
               <button data-example="vague"><i data-icon="question"></i>Insufficient information<i class="check"></i></button>
+              <button data-example="invoices"><i data-icon="compare"></i>Invoice comparison<i class="check"></i></button>
             </div>
+            <a id="case-study" hidden href="https://0x7dfa359zu.github.io/paper-to-ledger/" target="_blank" rel="noopener noreferrer">Try the invoice review example ↗</a>
             <div class="label-row"><h3>Report text</h3>
               <div class="languages" role="group" aria-label="Original report language">
                 <button data-language="en">EN</button><button data-language="ja">日本語</button>
@@ -312,6 +316,7 @@ Post2Test
 <script type="module">
 // One Streamlit trigger crosses the network. Everything else stays local.
 const paths = {
+  compare: "M2 4h8v16H2z M14 4h8v16h-8z M5 9h2 M17 9h2 M5 13h2 M17 13h2",
   help: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M9 9a3 3 0 1 1 5 2.2c-1 .8-2 1-2 2.3 M12 17h.01",
   info: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M12 11v5 M12 7h.01",
   moon: "M21 13A9 9 0 0 1 11 3 9 9 0 1 0 21 13Z",
@@ -380,7 +385,7 @@ function mount({ parentElement, data, setTriggerValue }) {
   const root = $("#workspace");
   // Streamlit updates this component in place. Keep unsent edits in the DOM only.
   const state = root.editorState ??= {
-    mode: "demo", example: "booking", language: "en", view: "preview",
+    mode: "demo", example: data.demoOnly && location.hash === "#invoices" ? "invoices" : "booking", language: "en", view: "preview",
     pending: null, result: null, error: "",
   };
   const reply = data.reply;
@@ -399,6 +404,7 @@ function mount({ parentElement, data, setTriggerValue }) {
       all(`[data-${k}]`).forEach(btn => btn.setAttribute("aria-pressed", state[k] === btn.dataset[k]));
     }
     $("#examples").hidden = $("#offline").hidden = !demo;
+    $("#case-study").hidden = !demo || state.example !== "invoices";
     if (demo) {
       $("#original").lang = state.language;
       $("#original").textContent = draft.original;
@@ -1228,6 +1234,230 @@ mount({parentElement: document, data: {examples: {
     },
     "url": null,
     "markdown": "# 動作しなかった操作と現象の確認が必要\n\n**報告の種類** · 情報不足\n\n> **固定デモ** · 架空の報告と固定の出力例です。APIは呼び出していません。\n\n> レビュー用の下書きです。現象の再現確認とテストの実行は行っていません。\n\n## 報告された現象 · 報告\n\n動かないという申告のみで、対象の操作や具体的な症状は不明です。\n\n> 動かない。早く直して。\n\n## 確認が必要な情報 · 未確認\n\n- 何を操作しましたか？\n- どのような結果を期待していましたか？\n- 実際に何が起きましたか？ 表示されたメッセージがあれば教えてください。\n\n## 出典\n\n固定デモ\n"
+  },
+  "invoices-en-en": {
+    "issue": {
+      "title": "Show invoice numbers side by side for equal totals",
+      "report_type": "Feature Request",
+      "reported": "The user wants to compare two invoice numbers when the amounts match. They did not report a duplicate payment.",
+      "quote": "When two invoices have the same total, could you show their invoice numbers side by side?",
+      "steps": [],
+      "expected": "Both invoice numbers should be visible together when the totals match.",
+      "expectation": "reported",
+      "missing": [
+        "Should this comparison include invoices from different vendors?",
+        "What should reviewers see if one invoice number is unreadable?"
+      ],
+      "tests": [
+        {
+          "given": "two invoices with equal totals and different numbers",
+          "when": "a reviewer compares them",
+          "then": "both numbers appear side by side with their source records."
+        },
+        {
+          "given": "two records with the same total and invoice number",
+          "when": "a reviewer opens the comparison",
+          "then": "both records remain visible until a person resolves the potential duplicate."
+        }
+      ]
+    },
+    "language": "en",
+    "source": "demo",
+    "original": "When two invoices have the same total, could you show their invoice numbers side by side?",
+    "post_id": null,
+    "kind": "Feature Request",
+    "labels": {
+      "type": "Report type",
+      "behavior": "Reported behavior",
+      "steps": "Suggested steps to reproduce",
+      "expected": "Expected behavior",
+      "missing": "Missing information",
+      "tests": "Acceptance tests",
+      "source": "Source",
+      "reported": "Report",
+      "inferred": "AI suggestion",
+      "unknown": "Unknown",
+      "assumption": "Assumption",
+      "given": "Given",
+      "when": "When",
+      "then": "Then",
+      "demo": "Fixed demo",
+      "paste": "Pasted text",
+      "x": "X post",
+      "note": "Fictional example with fixed output. No API call was made.",
+      "review": "Draft for review. The behavior has not been reproduced and the tests have not been run.",
+      "verified": "Post ID matched in X Search citations."
+    },
+    "url": null,
+    "markdown": "# Show invoice numbers side by side for equal totals\n\n**Report type** · Feature Request\n\n> **Fixed demo** · Fictional example with fixed output. No API call was made.\n\n> Draft for review. The behavior has not been reproduced and the tests have not been run.\n\n## Reported behavior · Report\n\nThe user wants to compare two invoice numbers when the amounts match. They did not report a duplicate payment.\n\n> When two invoices have the same total, could you show their invoice numbers side by side?\n\n## Expected behavior · Report\n\nBoth invoice numbers should be visible together when the totals match.\n\n## Missing information · Unknown\n\n- Should this comparison include invoices from different vendors?\n- What should reviewers see if one invoice number is unreadable?\n\n## Acceptance tests · AI suggestion\n\n- [ ] **Given** two invoices with equal totals and different numbers · **When** a reviewer compares them · **Then** both numbers appear side by side with their source records.\n- [ ] **Given** two records with the same total and invoice number · **When** a reviewer opens the comparison · **Then** both records remain visible until a person resolves the potential duplicate.\n\n## Source\n\nFixed demo\n"
+  },
+  "invoices-en-ja": {
+    "issue": {
+      "title": "Show invoice numbers side by side for equal totals",
+      "report_type": "Feature Request",
+      "reported": "The user wants to compare two invoice numbers when the amounts match. They did not report a duplicate payment.",
+      "quote": "請求金額が同じときに、2枚の請求書の番号を横に並べて表示してもらえませんか？",
+      "steps": [],
+      "expected": "Both invoice numbers should be visible together when the totals match.",
+      "expectation": "reported",
+      "missing": [
+        "Should this comparison include invoices from different vendors?",
+        "What should reviewers see if one invoice number is unreadable?"
+      ],
+      "tests": [
+        {
+          "given": "two invoices with equal totals and different numbers",
+          "when": "a reviewer compares them",
+          "then": "both numbers appear side by side with their source records."
+        },
+        {
+          "given": "two records with the same total and invoice number",
+          "when": "a reviewer opens the comparison",
+          "then": "both records remain visible until a person resolves the potential duplicate."
+        }
+      ]
+    },
+    "language": "en",
+    "source": "demo",
+    "original": "請求金額が同じときに、2枚の請求書の番号を横に並べて表示してもらえませんか？",
+    "post_id": null,
+    "kind": "Feature Request",
+    "labels": {
+      "type": "Report type",
+      "behavior": "Reported behavior",
+      "steps": "Suggested steps to reproduce",
+      "expected": "Expected behavior",
+      "missing": "Missing information",
+      "tests": "Acceptance tests",
+      "source": "Source",
+      "reported": "Report",
+      "inferred": "AI suggestion",
+      "unknown": "Unknown",
+      "assumption": "Assumption",
+      "given": "Given",
+      "when": "When",
+      "then": "Then",
+      "demo": "Fixed demo",
+      "paste": "Pasted text",
+      "x": "X post",
+      "note": "Fictional example with fixed output. No API call was made.",
+      "review": "Draft for review. The behavior has not been reproduced and the tests have not been run.",
+      "verified": "Post ID matched in X Search citations."
+    },
+    "url": null,
+    "markdown": "# Show invoice numbers side by side for equal totals\n\n**Report type** · Feature Request\n\n> **Fixed demo** · Fictional example with fixed output. No API call was made.\n\n> Draft for review. The behavior has not been reproduced and the tests have not been run.\n\n## Reported behavior · Report\n\nThe user wants to compare two invoice numbers when the amounts match. They did not report a duplicate payment.\n\n> 請求金額が同じときに、2枚の請求書の番号を横に並べて表示してもらえませんか？\n\n## Expected behavior · Report\n\nBoth invoice numbers should be visible together when the totals match.\n\n## Missing information · Unknown\n\n- Should this comparison include invoices from different vendors?\n- What should reviewers see if one invoice number is unreadable?\n\n## Acceptance tests · AI suggestion\n\n- [ ] **Given** two invoices with equal totals and different numbers · **When** a reviewer compares them · **Then** both numbers appear side by side with their source records.\n- [ ] **Given** two records with the same total and invoice number · **When** a reviewer opens the comparison · **Then** both records remain visible until a person resolves the potential duplicate.\n\n## Source\n\nFixed demo\n"
+  },
+  "invoices-ja-en": {
+    "issue": {
+      "title": "同額の請求書の番号を横に並べて表示する",
+      "report_type": "Feature Request",
+      "reported": "同じ金額の請求書を番号で比較したいという要望です。二重払いが発生したという報告はありません。",
+      "quote": "When two invoices have the same total, could you show their invoice numbers side by side?",
+      "steps": [],
+      "expected": "金額が一致した場合、2枚の請求書の番号を一度に見比べられる。",
+      "expectation": "reported",
+      "missing": [
+        "取引先が異なる請求書も比較に含めますか？",
+        "一方の請求書番号を判読できない場合、どう表示すればよいですか？"
+      ],
+      "tests": [
+        {
+          "given": "金額が一致し、番号が異なる請求書が2枚ある",
+          "when": "担当者が比較画面を開く",
+          "then": "番号が横に並び、それぞれの元の記録を確認できる。"
+        },
+        {
+          "given": "金額と請求書番号が一致する記録が2件ある",
+          "when": "担当者が比較画面を開く",
+          "then": "人が重複を判断するまで両方の記録が表示される。"
+        }
+      ]
+    },
+    "language": "ja",
+    "source": "demo",
+    "original": "When two invoices have the same total, could you show their invoice numbers side by side?",
+    "post_id": null,
+    "kind": "機能要望",
+    "labels": {
+      "type": "報告の種類",
+      "behavior": "報告された現象",
+      "steps": "再現手順の候補",
+      "expected": "期待される動作",
+      "missing": "確認が必要な情報",
+      "tests": "受け入れテスト",
+      "source": "出典",
+      "reported": "報告",
+      "inferred": "AIの提案",
+      "unknown": "未確認",
+      "assumption": "仮定",
+      "given": "前提",
+      "when": "操作",
+      "then": "期待結果",
+      "demo": "固定デモ",
+      "paste": "直接入力",
+      "x": "X投稿",
+      "note": "架空の報告と固定の出力例です。APIは呼び出していません。",
+      "review": "レビュー用の下書きです。現象の再現確認とテストの実行は行っていません。",
+      "verified": "X Searchの引用情報と投稿IDが一致しました。"
+    },
+    "url": null,
+    "markdown": "# 同額の請求書の番号を横に並べて表示する\n\n**報告の種類** · 機能要望\n\n> **固定デモ** · 架空の報告と固定の出力例です。APIは呼び出していません。\n\n> レビュー用の下書きです。現象の再現確認とテストの実行は行っていません。\n\n## 報告された現象 · 報告\n\n同じ金額の請求書を番号で比較したいという要望です。二重払いが発生したという報告はありません。\n\n> When two invoices have the same total, could you show their invoice numbers side by side?\n\n## 期待される動作 · 報告\n\n金額が一致した場合、2枚の請求書の番号を一度に見比べられる。\n\n## 確認が必要な情報 · 未確認\n\n- 取引先が異なる請求書も比較に含めますか？\n- 一方の請求書番号を判読できない場合、どう表示すればよいですか？\n\n## 受け入れテスト · AIの提案\n\n- [ ] **前提** 金額が一致し、番号が異なる請求書が2枚ある · **操作** 担当者が比較画面を開く · **期待結果** 番号が横に並び、それぞれの元の記録を確認できる。\n- [ ] **前提** 金額と請求書番号が一致する記録が2件ある · **操作** 担当者が比較画面を開く · **期待結果** 人が重複を判断するまで両方の記録が表示される。\n\n## 出典\n\n固定デモ\n"
+  },
+  "invoices-ja-ja": {
+    "issue": {
+      "title": "同額の請求書の番号を横に並べて表示する",
+      "report_type": "Feature Request",
+      "reported": "同じ金額の請求書を番号で比較したいという要望です。二重払いが発生したという報告はありません。",
+      "quote": "請求金額が同じときに、2枚の請求書の番号を横に並べて表示してもらえませんか？",
+      "steps": [],
+      "expected": "金額が一致した場合、2枚の請求書の番号を一度に見比べられる。",
+      "expectation": "reported",
+      "missing": [
+        "取引先が異なる請求書も比較に含めますか？",
+        "一方の請求書番号を判読できない場合、どう表示すればよいですか？"
+      ],
+      "tests": [
+        {
+          "given": "金額が一致し、番号が異なる請求書が2枚ある",
+          "when": "担当者が比較画面を開く",
+          "then": "番号が横に並び、それぞれの元の記録を確認できる。"
+        },
+        {
+          "given": "金額と請求書番号が一致する記録が2件ある",
+          "when": "担当者が比較画面を開く",
+          "then": "人が重複を判断するまで両方の記録が表示される。"
+        }
+      ]
+    },
+    "language": "ja",
+    "source": "demo",
+    "original": "請求金額が同じときに、2枚の請求書の番号を横に並べて表示してもらえませんか？",
+    "post_id": null,
+    "kind": "機能要望",
+    "labels": {
+      "type": "報告の種類",
+      "behavior": "報告された現象",
+      "steps": "再現手順の候補",
+      "expected": "期待される動作",
+      "missing": "確認が必要な情報",
+      "tests": "受け入れテスト",
+      "source": "出典",
+      "reported": "報告",
+      "inferred": "AIの提案",
+      "unknown": "未確認",
+      "assumption": "仮定",
+      "given": "前提",
+      "when": "操作",
+      "then": "期待結果",
+      "demo": "固定デモ",
+      "paste": "直接入力",
+      "x": "X投稿",
+      "note": "架空の報告と固定の出力例です。APIは呼び出していません。",
+      "review": "レビュー用の下書きです。現象の再現確認とテストの実行は行っていません。",
+      "verified": "X Searchの引用情報と投稿IDが一致しました。"
+    },
+    "url": null,
+    "markdown": "# 同額の請求書の番号を横に並べて表示する\n\n**報告の種類** · 機能要望\n\n> **固定デモ** · 架空の報告と固定の出力例です。APIは呼び出していません。\n\n> レビュー用の下書きです。現象の再現確認とテストの実行は行っていません。\n\n## 報告された現象 · 報告\n\n同じ金額の請求書を番号で比較したいという要望です。二重払いが発生したという報告はありません。\n\n> 請求金額が同じときに、2枚の請求書の番号を横に並べて表示してもらえませんか？\n\n## 期待される動作 · 報告\n\n金額が一致した場合、2枚の請求書の番号を一度に見比べられる。\n\n## 確認が必要な情報 · 未確認\n\n- 取引先が異なる請求書も比較に含めますか？\n- 一方の請求書番号を判読できない場合、どう表示すればよいですか？\n\n## 受け入れテスト · AIの提案\n\n- [ ] **前提** 金額が一致し、番号が異なる請求書が2枚ある · **操作** 担当者が比較画面を開く · **期待結果** 番号が横に並び、それぞれの元の記録を確認できる。\n- [ ] **前提** 金額と請求書番号が一致する記録が2件ある · **操作** 担当者が比較画面を開く · **期待結果** 人が重複を判断するまで両方の記録が表示される。\n\n## 出典\n\n固定デモ\n"
   }
 }, demoOnly: true, configured: false}});
 const owner = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/i);

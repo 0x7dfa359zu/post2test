@@ -76,7 +76,11 @@ def test_changing_input_invalidates_all_exports(server):
         page.goto(server)
         ui = page.locator
         pw.expect(ui("#preview h2")).to_contain_text("booking", timeout=15000)
+        ui("[data-example=invoices]").click()
+        pw.expect(ui("#preview")).to_contain_text("Feature Request")
+        pw.expect(ui("#case-study")).to_be_visible()
         ui("[data-example=vague]").click()
+        pw.expect(ui("#case-study")).to_be_hidden()
         pw.expect(ui("#preview ul")).to_have_count(0)
         ui("[data-mode=paste]").click()
         ui("#text").fill("I canceled my booking, but when I refresh the page, it comes back.")

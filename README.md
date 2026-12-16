@@ -28,6 +28,8 @@ The app opens with a fictional booking report and its fixed draft. Switch sample
 
 Try **CSV leading zeros** to separate a displayed value from the raw file. Try **Insufficient information** to see why three questions can be more useful than invented reproduction steps.
 
+Try [Invoice comparison](https://0x7dfa359zu.github.io/post2test/#invoices) for a feature request. Asking to compare two invoice numbers does not mean someone paid twice. The example draws on [a payment review case study](https://github.com/0x7dfa359zu/paper-to-ledger) and uses fictional text.
+
 ## Why Post2Test?
 
 A user can describe a real symptom in one sentence. The same sentence rarely tells a maintainer which assumptions are safe to make. Post2Test keeps the evidence visible while you decide which steps and tests belong in the issue.

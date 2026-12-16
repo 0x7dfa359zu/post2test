@@ -67,6 +67,8 @@ h3, label {display:block;font-size:14px;letter-spacing:-.01em;font-weight:620}
 .choices i:first-child {width:32px;height:32px;border-radius:8px;color:var(--accent);background:var(--soft)}
 .choices button:nth-child(2) i:first-child {color:var(--green);background:var(--mint)}
 .choices button:nth-child(3) i:first-child {color:var(--amber);background:var(--cream)}
+.choices [data-example="invoices"] i:first-child {color:var(--blue);background:var(--sky)}
+#case-study {display:inline-block;margin:10px 0 0;font-size:13px}
 .check {margin-left:auto;width:17px;height:17px;border-radius:50%;border:1.5px solid var(--border)}
 [aria-pressed=true] .check {background:var(--accent);border:none;color:var(--card)}
 [aria-pressed=true] .check:after {content:"";width:9px;height:5px;border-left:2px solid;border-bottom:2px solid;transform:translateY(-1px) rotate(-45deg)}

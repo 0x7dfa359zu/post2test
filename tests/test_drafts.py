@@ -29,7 +29,15 @@ def test_offline_examples(monkeypatch, sample, source, output):
     else:
         assert text.count("- [ ] ") == 2
         assert ("**Given**" if output == "en" else "**前提**") in text
-        assert ("1. **Assumption**" if output == "en" else "1. **仮定**") in text
+        if sample == "invoices":
+            assert draft.issue.report_type == "Feature Request"
+            assert draft.issue.expectation == "reported"
+            assert not draft.issue.steps
+            assert (
+                "## Expected behavior · Report" if output == "en" else "## 期待される動作 · 報告"
+            ) in text
+        else:
+            assert ("1. **Assumption**" if output == "en" else "1. **仮定**") in text
 
 
 def test_meaning_of_examples():
